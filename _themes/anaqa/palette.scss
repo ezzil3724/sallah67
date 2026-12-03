@@ -1,0 +1,102 @@
+/**
+ * ANAQA 3D — editorial ivory palette for fashion.
+ */
+:root {
+  --t3d-display-font: "Amiri";
+  --t3d-display-tracking: 0;
+
+  --t3d-bg: #f7f3ec;
+  --t3d-surface: #fffdf9;
+  --t3d-surface-2: #efe8dc;
+  --t3d-ink: #1c1915;
+  --t3d-muted: #776f63;
+  --t3d-line: rgba(28, 25, 21, .08);
+  --t3d-line-strong: rgba(28, 25, 21, .35);
+
+  --t3d-accent: #1c1915;
+  --t3d-accent-2: #b08d57;
+  --t3d-accent-deep: #000000;
+  --t3d-accent-shadow: rgba(28, 25, 21, .35);
+  --t3d-on-accent: #fffdf9;
+
+  --t3d-glare: rgba(255, 255, 255, .55);
+  --t3d-shadow-rest: 0 1px 0 rgba(28, 25, 21, .04);
+  --t3d-shadow-lift: 0 45px 60px -30px rgba(60, 45, 25, .38);
+  --t3d-radius: 2px;
+  --t3d-radius-lg: 4px;
+  --t3d-btn-radius: 0;
+  --t3d-tilt: 8;
+
+  --t3d-hero-bg: linear-gradient(180deg, #f7f3ec 0%, #efe6d6 100%);
+  --t3d-hero-ink: #1c1915;
+  --t3d-hero-muted: #6d655a;
+  --t3d-orb-a: #e4d3b4;
+  --t3d-orb-b: #f3e6cf;
+  --t3d-floor-line: rgba(28, 25, 21, .07);
+  --t3d-glass: rgba(255, 253, 249, .72);
+
+  /* collection tiles: editorial arch, sharp base */
+  --t3d-tile-radius: 999px 999px 0 0;
+  --t3d-tile-bg: linear-gradient(180deg, #f2ebdf 0%, #e6d9c3 100%);
+  --t3d-tile-ink: #3b342b;
+  --t3d-tile-light: rgba(255, 255, 255, .7);
+  --t3d-tile-shade: rgba(28, 25, 21, .18);
+  --t3d-tile-frame: rgba(28, 25, 21, .28);
+  --t3d-tile-index: #8a7a62;
+  --t3d-tile-index-top: 12%;
+  --t3d-tile-label-radius: 0;
+  --t3d-tile-shadow: 0 30px 45px -32px rgba(60, 45, 25, .45);
+  --t3d-tile-shadow-hover: 0 50px 70px -34px rgba(60, 45, 25, .6);
+}
+
+.theme-depth {
+  #mainnav .inner,
+  .main-nav-container .inner {
+    background: rgba(247, 243, 236, .88) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--t3d-line);
+  }
+
+  .main-menu > li > a {
+    letter-spacing: .04em;
+  }
+
+  /* editorial product cards: no border, image-first */
+  .s-product-card-entry {
+    border-color: transparent;
+    background: transparent;
+
+    .s-product-card-image {
+      aspect-ratio: 3 / 4;
+      height: auto;
+    }
+
+    .s-product-card-content {
+      padding-inline: .25rem;
+    }
+  }
+
+  .s-block__title h2 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+  }
+
+  .t3d-hero__title {
+    font-weight: 700;
+  }
+
+  .store-footer,
+  &.footer-is-light .store-footer {
+    background: #1c1915;
+    color: #cfc6b8;
+
+    .store-footer__inner {
+      background: #23201b;
+      border-color: rgba(255, 255, 255, .08);
+    }
+
+    h3 {
+      color: #fffdf9;
+    }
+  }
+}

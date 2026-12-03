@@ -1,0 +1,95 @@
+/**
+ * ABEER 3D — rose & plum glass palette for perfume.
+ */
+:root {
+  --t3d-display-font: "El Messiri";
+  --t3d-display-tracking: 0;
+
+  --t3d-bg: #fcf6f7;
+  --t3d-surface: #ffffff;
+  --t3d-surface-2: #f7e9ee;
+  --t3d-ink: #2b1421;
+  --t3d-muted: #8c6b7a;
+  --t3d-line: rgba(142, 45, 90, .1);
+  --t3d-line-strong: rgba(142, 45, 90, .35);
+
+  --t3d-accent: #8e2d5a;
+  --t3d-accent-2: #e8a3b8;
+  --t3d-accent-deep: #5e1a3a;
+  --t3d-accent-shadow: rgba(142, 45, 90, .38);
+  --t3d-on-accent: #ffffff;
+
+  --t3d-glare: rgba(255, 255, 255, .6);
+  --t3d-shadow-rest: 0 12px 30px -18px rgba(94, 26, 58, .25);
+  --t3d-shadow-lift: 0 40px 60px -28px rgba(94, 26, 58, .45);
+  --t3d-radius: 22px;
+  --t3d-radius-lg: 28px;
+  --t3d-btn-radius: 999px;
+  --t3d-tilt: 10;
+
+  --t3d-hero-bg: radial-gradient(90% 80% at 75% 30%, #fbdce6 0%, #fcf6f7 55%, #f3e3f0 100%);
+  --t3d-hero-ink: #2b1421;
+  --t3d-hero-muted: #7d5d6c;
+  --t3d-orb-a: #f2b6c8;
+  --t3d-orb-b: #d9b8ef;
+  --t3d-floor-line: rgba(142, 45, 90, .08);
+  --t3d-glass: rgba(255, 255, 255, .62);
+
+  /* collection tiles: glass capsule */
+  --t3d-tile-radius: 999px;
+  --t3d-tile-bg: radial-gradient(100% 70% at 50% 18%, #fff1f5 0%, #f6d4e2 45%, #e3c7f1 100%);
+  --t3d-tile-ink: #8e2d5a;
+  --t3d-tile-light: rgba(255, 255, 255, .85);
+  --t3d-tile-shade: rgba(94, 26, 58, .22);
+  --t3d-tile-frame: rgba(142, 45, 90, .3);
+  --t3d-tile-index: #a44870;
+  --t3d-tile-index-top: 10%;
+  --t3d-tile-label-radius: 999px;
+  --t3d-tile-label-inset: 12%;
+  --t3d-tile-label-bottom: 9%;
+  --t3d-tile-shadow: 0 30px 50px -28px rgba(94, 26, 58, .45), inset 0 0 0 1px rgba(255, 255, 255, .6);
+  --t3d-tile-shadow-hover: 0 45px 70px -30px rgba(94, 26, 58, .6), inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+
+.theme-depth {
+  #mainnav .inner,
+  .main-nav-container .inner {
+    background: rgba(255, 255, 255, .7) !important;
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: 1px solid var(--t3d-line);
+  }
+
+  /* glass product cards */
+  .s-product-card-entry {
+    background: rgba(255, 255, 255, .75);
+    backdrop-filter: blur(10px);
+
+    .s-product-card-image {
+      margin: .6rem .6rem 0;
+      width: calc(100% - 1.2rem);
+      border-radius: calc(var(--t3d-radius) - 6px);
+    }
+  }
+
+  .s-block__title h2 {
+    background: linear-gradient(90deg, var(--t3d-accent), #c25b86);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .store-footer,
+  &.footer-is-light .store-footer {
+    background: #2b1421;
+    color: #e6cbd6;
+
+    .store-footer__inner {
+      background: #36192a;
+      border-color: rgba(255, 255, 255, .08);
+    }
+
+    h3 {
+      color: #f6c9d8;
+    }
+  }
+}

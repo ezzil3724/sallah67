@@ -1,0 +1,52 @@
+{#
+| Variable                         | Type     | Description                                         |
+|----------------------------------|----------|-----------------------------------------------------|
+| component.title                  | ?string  | section title                                       |
+| component.subtitle               | ?string  | section subtitle                                    |
+| component.cards[].image          | ?string  | tile image (built-in illustration is used if empty) |
+| component.cards[].title          | string   | tile title                                          |
+| component.cards[].description    | ?string  | short line under the title                          |
+| component.cards[].url            | ?string  | link                                                |
+| position                         | int      | Sorting number start from zero                      |
+#}
+{% set cards = component.cards|default([]) %}
+{% set art = [
+    '<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="47" y="14" width="26" height="20" rx="3" fill="currentColor" fill-opacity=".18"/><path d="M52 34h16v12H52z"/><path d="M32 60q0-14 14-14h28q14 0 14 14v68q0 14-14 14H46q-14 0-14-14z" fill="currentColor" fill-opacity=".08"/><path d="M43 68v54" stroke-opacity=".45"/><circle cx="60" cy="98" r="15" stroke-opacity=".6"/><path d="M54 98h12M60 92v12" stroke-opacity=".6"/></svg>',
+    '<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M56 16a5 5 0 1 1 6 5l-2 3v4"/><path d="M60 28 28 46h64z"/><path d="M48 46l-6 24 9 5-17 69h52l-17-69 9-5-6-24" fill="currentColor" fill-opacity=".08"/><path d="M44 75h32" stroke-opacity=".6"/><path d="M50 98l-6 44M70 98l6 44M60 82v60" stroke-opacity=".35"/></svg>',
+    '<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M44 62V48a16 16 0 0 1 32 0v14"/><path d="M26 62h68l-7 78H33z" fill="currentColor" fill-opacity=".08"/><path d="M28 84h64" stroke-opacity=".45"/><rect x="53" y="78" width="14" height="12" rx="2.5" fill="currentColor" fill-opacity=".2"/><path d="M34 132h52" stroke-opacity=".35"/></svg>',
+    '<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="28" y="66" width="64" height="72" rx="3" fill="currentColor" fill-opacity=".08"/><rect x="23" y="52" width="74" height="16" rx="3" fill="currentColor" fill-opacity=".14"/><path d="M60 52v86"/><path d="M60 52c-6-16-26-18-24-5 2 9 24 5 24 5zM60 52c6-16 26-18 24-5-2 9-24 5-24 5z"/></svg>'
+] %}
+
+<section component-id="{{ componentId }}" data-testid="store-home-collections-3d" class="s-block s-block--collections-3d t3d-collections">
+    <div class="container">
+        {% if component.title or component.subtitle %}
+            <div class="t3d-collections__head">
+                {% if component.title %}<h2>{{ component.title }}</h2>{% endif %}
+                {% if component.subtitle %}<p>{{ component.subtitle }}</p>{% endif %}
+            </div>
+        {% endif %}
+
+        <div class="t3d-collections__grid" style="--cols: {{ min(cards|length, 4) }}">
+            {% for card in cards %}
+                <a href="{{ card.url|default('#') }}" class="t3d-tile" data-tilt="9" aria-label="{{ card.title|e('html_attr') }}">
+                    <span class="t3d-tile__frame" aria-hidden="true"></span>
+                    <div class="t3d-tile__media">
+                        {% if card.image %}
+                            <img src="{{ card.image }}" alt="{{ card.title|e('html_attr') }}" loading="lazy">
+                        {% else %}
+                            {{ art[loop.index0 % 4]|raw }}
+                        {% endif %}
+                    </div>
+                    <span class="t3d-tile__index" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+                    <div class="t3d-tile__label">
+                        <div>
+                            <h3>{{ card.title }}</h3>
+                            {% if card.description %}<p>{{ card.description }}</p>{% endif %}
+                        </div>
+                        <i class="sicon-arrow-{{ theme.is_rtl ? 'left' : 'right' }}" aria-hidden="true"></i>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

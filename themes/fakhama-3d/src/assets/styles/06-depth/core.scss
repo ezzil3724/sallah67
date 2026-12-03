@@ -1,0 +1,820 @@
+﻿/**
+ * DEPTH 3D — shared 3D layer.
+ * All colors come from the palette tokens defined in 06-depth/palette.scss
+ * (--t3d-bg, --t3d-surface, --t3d-ink, --t3d-muted, --t3d-accent, --t3d-accent-2, --t3d-line).
+ */
+
+/* ------------------------------------------------------------ base */
+body {
+  background: var(--t3d-bg);
+  color: var(--t3d-ink);
+}
+
+.t3d-display {
+  font-family: var(--t3d-display-font), var(--font-main), sans-serif;
+  letter-spacing: var(--t3d-display-tracking, 0);
+}
+
+/* Section titles get a little depth */
+.s-block__title h2,
+.s-block__title h3 {
+  @extend .t3d-display;
+  color: var(--t3d-ink);
+}
+
+/* ------------------------------------------------------------- tilt */
+.t3d .s-product-card-entry,
+.t3d [data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease;
+  will-change: transform;
+
+  &.is-tilting {
+    transition: transform .08s linear, box-shadow .3s ease;
+  }
+
+  // glare
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx) var(--gy), var(--t3d-glare) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    z-index: 5;
+  }
+
+  &.is-tilting::after {
+    opacity: 1;
+  }
+}
+
+/* product card internals pop forward in 3D space */
+.t3d .s-product-card-entry {
+  overflow: visible;
+  border-radius: var(--t3d-radius);
+  background: var(--t3d-surface);
+  box-shadow: var(--t3d-shadow-rest);
+  border: 1px solid var(--t3d-line);
+
+  &.is-tilting {
+    box-shadow: var(--t3d-shadow-lift);
+  }
+
+  .s-product-card-image {
+    border-radius: var(--t3d-radius) var(--t3d-radius) 0 0;
+    transform: translateZ(28px);
+    background: var(--t3d-surface-2);
+  }
+
+  &.s-product-card-horizontal .s-product-card-image,
+  &.s-product-card-minimal .s-product-card-image {
+    border-radius: var(--t3d-radius);
+  }
+
+  .s-product-card-content {
+    transform: translateZ(40px);
+  }
+
+  .s-product-card-content-title a {
+    color: var(--t3d-ink);
+
+    &:hover {
+      color: var(--t3d-accent);
+    }
+  }
+
+  .s-product-card-content-subtitle {
+    color: var(--t3d-muted);
+  }
+
+  .s-product-card-price {
+    color: var(--t3d-ink);
+  }
+
+  .s-product-card-promotion-title,
+  .s-product-card-quantity {
+    background: var(--t3d-accent);
+    color: var(--t3d-on-accent);
+    transform: translateZ(60px);
+  }
+
+  .s-product-card-wishlist-btn {
+    transform: translateZ(70px);
+  }
+
+  .s-product-card-image img {
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .5s;
+  }
+
+  &:hover .s-product-card-image img {
+    transform: scale(1.06);
+  }
+
+  salla-add-product-button .s-button-element,
+  .s-button-primary {
+    transform: translateZ(50px);
+  }
+}
+
+/* ---------------------------------------------------------- buttons */
+.t3d-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .95rem 2rem;
+  font-weight: 700;
+  border-radius: var(--t3d-btn-radius, 999px);
+  background: var(--t3d-accent);
+  color: var(--t3d-on-accent);
+  box-shadow: 0 6px 0 var(--t3d-accent-deep), 0 18px 30px -10px var(--t3d-accent-shadow);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 0 var(--t3d-accent-deep), 0 24px 36px -12px var(--t3d-accent-shadow);
+  }
+
+  &:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 var(--t3d-accent-deep), 0 8px 14px -8px var(--t3d-accent-shadow);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--t3d-ink);
+    box-shadow: inset 0 0 0 1.5px var(--t3d-line-strong);
+
+    &:hover,
+    &:active {
+      box-shadow: inset 0 0 0 1.5px var(--t3d-accent);
+      color: var(--t3d-accent);
+    }
+  }
+}
+
+/* ----------------------------------------------------------- reveal */
+.t3d-reveal-ready .t3d-reveal {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(14deg) translateY(40px) translateZ(-60px);
+  transform-origin: 50% 100%;
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1);
+
+  &.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* product cards keep their tilt transform after reveal */
+.t3d-reveal-ready .s-product-card-entry.t3d-reveal.is-revealed {
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+/* ============================================================ HERO */
+.t3d-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--t3d-hero-bg);
+  color: var(--t3d-hero-ink);
+  min-height: clamp(560px, 88vh, 860px);
+  display: flex;
+  align-items: center;
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    width: 100%;
+    padding-block: 5rem 4rem;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4rem;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--t3d-accent);
+    margin-bottom: 1.25rem;
+
+    &::before {
+      content: "";
+      width: 2.5rem;
+      height: 1px;
+      background: currentColor;
+    }
+  }
+
+  &__title {
+    @extend .t3d-display;
+    font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+    line-height: 1.08;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
+  }
+
+  &__text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--t3d-hero-muted);
+    max-width: 34rem;
+    margin-bottom: 2.25rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  // ambient light orbs
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .55;
+    z-index: -1;
+    pointer-events: none;
+    animation: t3d-drift 18s ease-in-out infinite alternate;
+
+    &--a {
+      width: 46vw;
+      height: 46vw;
+      background: var(--t3d-orb-a);
+      top: -18%;
+      inset-inline-end: -10%;
+    }
+
+    &--b {
+      width: 34vw;
+      height: 34vw;
+      background: var(--t3d-orb-b);
+      bottom: -20%;
+      inset-inline-start: -8%;
+      animation-delay: -6s;
+    }
+  }
+
+  // floor grid for depth
+  &__floor {
+    position: absolute;
+    inset-inline: -50%;
+    bottom: -10%;
+    height: 55%;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--t3d-floor-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--t3d-floor-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(600px) rotateX(70deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+    pointer-events: none;
+  }
+}
+
+@keyframes t3d-drift {
+  to {
+    transform: translate3d(-4vw, 3vw, 0) scale(1.12);
+  }
+}
+
+/* -------------------------------------------- hero variant: ring */
+.t3d-ring-stage {
+  position: relative;
+  height: clamp(340px, 48vw, 520px);
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.t3d-ring {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: clamp(180px, 22vw, 260px);
+  height: 78%;
+  margin-left: calc(clamp(180px, 22vw, 260px) / -2);
+  transform-style: preserve-3d;
+
+  &__item {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--t3d-radius-lg);
+    overflow: hidden;
+    backface-visibility: hidden;
+    background: var(--t3d-surface-2);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+    filter: brightness(.55) saturate(.8);
+    transition: filter .6s ease;
+
+    &.is-front {
+      filter: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    figcaption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 1rem 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent);
+    }
+  }
+}
+
+.t3d-ring-reflection {
+  position: absolute;
+  inset-inline: 15%;
+  bottom: 2%;
+  height: 40px;
+  background: radial-gradient(ellipse at center, var(--t3d-accent-shadow) 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+.t3d-ring-nav {
+  position: absolute;
+  bottom: -.5rem;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  z-index: 3;
+
+  button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--t3d-hero-ink);
+    box-shadow: inset 0 0 0 1px var(--t3d-line-strong);
+    backdrop-filter: blur(6px);
+    transition: background .2s, color .2s;
+
+    &:hover {
+      background: var(--t3d-accent);
+      color: var(--t3d-on-accent);
+    }
+  }
+}
+
+/* ------------------------------------------ hero variant: layers */
+.t3d-layers {
+  position: relative;
+  height: clamp(360px, 46vw, 560px);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+
+  &__card {
+    position: absolute;
+    border-radius: var(--t3d-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 40px 70px -25px rgba(0, 0, 0, .45);
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &:nth-child(1) {
+      width: 58%;
+      height: 82%;
+      top: 6%;
+      inset-inline-start: 21%;
+      z-index: 2;
+    }
+
+    &:nth-child(2) {
+      width: 38%;
+      height: 52%;
+      top: 0;
+      inset-inline-start: 0;
+      z-index: 1;
+    }
+
+    &:nth-child(3) {
+      width: 36%;
+      height: 48%;
+      bottom: 0;
+      inset-inline-end: 0;
+      z-index: 3;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    z-index: 4;
+    bottom: 12%;
+    inset-inline-start: 6%;
+    padding: 1rem 1.25rem;
+    border-radius: var(--t3d-radius);
+    background: var(--t3d-glass);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, .35), inset 0 0 0 1px var(--t3d-line);
+    color: var(--t3d-ink);
+    font-weight: 700;
+
+    small {
+      display: block;
+      font-weight: 400;
+      color: var(--t3d-muted);
+      font-size: .78rem;
+    }
+  }
+}
+
+/* ------------------------------------------- hero variant: float */
+.t3d-float {
+  position: relative;
+  height: clamp(380px, 48vw, 580px);
+  perspective: 1200px;
+  display: grid;
+  place-items: center;
+
+  &__halo {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--t3d-accent), var(--t3d-accent-2), var(--t3d-accent));
+    filter: blur(4px);
+    opacity: .9;
+    mask: radial-gradient(circle, transparent 62%, #000 63%, #000 66%, transparent 67%);
+    animation: t3d-spin 24s linear infinite;
+  }
+
+  &__disc {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--t3d-surface), var(--t3d-surface-2) 70%);
+    box-shadow: inset 0 -30px 60px rgba(0, 0, 0, .12), 0 50px 80px -30px var(--t3d-accent-shadow);
+  }
+
+  &__layer {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    z-index: 2;
+  }
+
+  &__product {
+    position: relative;
+    width: 52%;
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    animation: t3d-bob 6s ease-in-out infinite;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 40px 35px rgba(0, 0, 0, .35));
+    }
+  }
+
+  &__shadow {
+    position: absolute;
+    bottom: 8%;
+    width: 34%;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .35);
+    filter: blur(12px);
+    animation: t3d-shadow 6s ease-in-out infinite;
+  }
+
+  &__chip {
+    position: absolute;
+    padding: .6rem 1rem;
+    border-radius: 999px;
+    background: var(--t3d-glass);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .3), inset 0 0 0 1px var(--t3d-line);
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--t3d-ink);
+    white-space: nowrap;
+
+    &--1 {
+      top: 14%;
+      inset-inline-start: 4%;
+    }
+
+    &--2 {
+      bottom: 22%;
+      inset-inline-end: 2%;
+    }
+  }
+}
+
+@keyframes t3d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes t3d-bob {
+  0%, 100% {
+    transform: translateY(0) rotateY(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotateY(8deg);
+  }
+}
+
+@keyframes t3d-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: .35;
+  }
+  50% {
+    transform: scale(.8);
+    opacity: .2;
+  }
+}
+
+/* ================================================ 3D TILES (collections) */
+.t3d-collections {
+  padding-block: 4.5rem;
+
+  &__head {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h2 {
+      @extend .t3d-display;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--t3d-ink);
+    }
+
+    p {
+      color: var(--t3d-muted);
+      margin-top: .5rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    padding: 1rem .75rem 1.5rem;
+
+    // phones: swipeable row instead of oversized boxes
+    @media (max-width: 767px) {
+      display: flex;
+      gap: 1.1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 1rem 1.25rem 2rem;
+      margin-inline: -10px;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      > .t3d-tile {
+        flex: 0 0 62%;
+        scroll-snap-align: center;
+      }
+    }
+  }
+}
+
+.t3d-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4.2;
+  border-radius: var(--t3d-tile-radius);
+  color: var(--t3d-ink);
+
+  // offset frame floating behind the tile
+  &__frame {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--t3d-tile-frame);
+    transform: translate3d(12px, 12px, -40px);
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1), border-color .4s;
+    pointer-events: none;
+
+    [dir="rtl"] & {
+      transform: translate3d(-12px, 12px, -40px);
+    }
+  }
+
+  &:hover &__frame {
+    border-color: var(--t3d-accent);
+    transform: translate3d(18px, 18px, -70px);
+  }
+
+  [dir="rtl"] &:hover &__frame {
+    transform: translate3d(-18px, 18px, -70px);
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    background: var(--t3d-tile-bg);
+    box-shadow: var(--t3d-tile-shadow);
+    transition: box-shadow .5s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    // built-in line illustration when no image is uploaded
+    svg {
+      position: absolute;
+      top: 17%;
+      left: 50%;
+      width: 46%;
+      transform: translateX(-50%);
+      color: var(--t3d-tile-ink);
+      transition: transform 1s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    // soft spotlight + bottom shade for legibility
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 40% at 50% 30%, var(--t3d-tile-light), transparent 70%);
+      pointer-events: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--t3d-tile-shade) 0%, transparent 45%);
+      pointer-events: none;
+    }
+  }
+
+  &:hover &__media {
+    box-shadow: var(--t3d-tile-shadow-hover);
+
+    img {
+      transform: scale(1.08);
+    }
+
+    svg {
+      transform: translateX(-50%) translateY(-8px) scale(1.06);
+    }
+  }
+
+  &__index {
+    position: absolute;
+    top: var(--t3d-tile-index-top, 8%);
+    left: 50%;
+    transform: translateX(-50%) translateZ(70px);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .3em;
+    color: var(--t3d-tile-index);
+    z-index: 2;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      content: "";
+      width: 1.1rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .6;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    inset-inline: var(--t3d-tile-label-inset, 8%);
+    bottom: var(--t3d-tile-label-bottom, 6%);
+    transform: translateZ(60px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem .75rem .75rem 1rem;
+    border-radius: var(--t3d-tile-label-radius);
+    background: var(--t3d-glass);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .45), inset 0 0 0 1px var(--t3d-line);
+    z-index: 3;
+
+    [dir="rtl"] & {
+      padding: .75rem 1rem .75rem .75rem;
+    }
+
+    h3 {
+      @extend .t3d-display;
+      font-size: clamp(.95rem, 1.3vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--t3d-ink);
+    }
+
+    p {
+      font-size: .72rem;
+      color: var(--t3d-muted);
+      margin-top: .1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    > div {
+      min-width: 0;
+    }
+
+    i {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      background: var(--t3d-accent);
+      color: var(--t3d-on-accent);
+      box-shadow: 0 6px 14px -6px var(--t3d-accent-shadow);
+      transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+    }
+  }
+
+  &:hover &__label i {
+    transform: rotate(-45deg);
+  }
+
+  [dir="rtl"] &:hover &__label i {
+    transform: rotate(45deg);
+  }
+}
+
+/* ================================================== ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .t3d-hero__orb,
+  .t3d-float__halo,
+  .t3d-float__product,
+  .t3d-float__shadow {
+    animation: none !important;
+  }
+
+  .t3d-tile * {
+    transition: none !important;
+  }
+}
+

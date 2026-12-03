@@ -1,0 +1,111 @@
+{#
+| Variable                   | Type     | Description                                               |
+|----------------------------|----------|-----------------------------------------------------------|
+| component.style            | string   | ring | layers | float                                     |
+| component.eyebrow          | ?string  | small label above the title                               |
+| component.title            | string   | main headline                                             |
+| component.text             | ?string  | supporting paragraph                                      |
+| component.btn_text         | ?string  | primary button label                                      |
+| component.btn_url          | ?string  | primary button link                                       |
+| component.btn2_text        | ?string  | secondary button label                                    |
+| component.btn2_url         | ?string  | secondary button link                                     |
+| component.chip1 / chip2    | ?string  | floating badges (layers / float styles)                   |
+| component.items[].image    | string   | showcase image                                            |
+| component.items[].title    | ?string  | caption                                                   |
+| component.items[].url      | ?string  | link                                                      |
+| position                   | int      | Sorting number start from zero                            |
+#}
+{% set mode = component.style %}
+{% if mode is iterable %}
+    {% set first = mode|first %}
+    {% set mode = first.value is defined ? first.value : first %}
+{% endif %}
+{% set mode = mode in ['ring', 'layers', 'float'] ? mode : theme.settings.get('t3d_default_hero', 'ring') %}
+{% set items = component.items|default([]) %}
+
+<section component-id="{{ componentId }}" data-testid="store-home-hero-3d"
+         class="s-block s-block--hero-3d t3d-hero t3d-hero--{{ mode }}"
+         data-autoplay="{{ component.autoplay is same as(false) ? 'false' : 'true' }}">
+    <span class="t3d-hero__orb t3d-hero__orb--a" aria-hidden="true"></span>
+    <span class="t3d-hero__orb t3d-hero__orb--b" aria-hidden="true"></span>
+    <span class="t3d-hero__floor" aria-hidden="true"></span>
+
+    <div class="container">
+        <div class="t3d-hero__grid">
+            <div class="t3d-hero__copy" data-reveal>
+                {% if component.eyebrow %}
+                    <span class="t3d-hero__eyebrow">{{ component.eyebrow }}</span>
+                {% endif %}
+                <h1 class="t3d-hero__title">{{ component.title|default(store.name) }}</h1>
+                {% if component.text %}
+                    <p class="t3d-hero__text">{{ component.text }}</p>
+                {% endif %}
+                <div class="t3d-hero__actions">
+                    {% if component.btn_text %}
+                        <a href="{{ component.btn_url|default('#') }}" class="t3d-btn">
+                            {{ component.btn_text }}
+                            <i class="sicon-arrow-{{ theme.is_rtl ? 'left' : 'right' }}" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                    {% if component.btn2_text %}
+                        <a href="{{ component.btn2_url|default('#') }}" class="t3d-btn t3d-btn--ghost">{{ component.btn2_text }}</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="t3d-hero__visual">
+                {% if mode == 'ring' %}
+                    <div class="t3d-ring-stage" aria-roledescription="carousel">
+                        <div class="t3d-ring">
+                            {% for item in items %}
+                                <figure class="t3d-ring__item">
+                                    <a href="{{ item.url|default('#') }}" draggable="false" aria-label="{{ item.title|default('item ' ~ loop.index)|e('html_attr') }}">
+                                        <img src="{{ item.image }}" alt="{{ item.title|default('')|e('html_attr') }}" loading="{{ loop.index < 3 ? 'eager' : 'lazy' }}" draggable="false">
+                                        {% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}
+                                    </a>
+                                </figure>
+                            {% endfor %}
+                        </div>
+                        <span class="t3d-ring-reflection" aria-hidden="true"></span>
+                        <div class="t3d-ring-nav">
+                            <button type="button" data-ring-prev aria-label="{{ theme.is_rtl ? 'السابق' : 'Previous' }}"><i class="sicon-{{ theme.is_rtl ? 'arrow-right' : 'arrow-left' }}"></i></button>
+                            <button type="button" data-ring-next aria-label="{{ theme.is_rtl ? 'التالي' : 'Next' }}"><i class="sicon-{{ theme.is_rtl ? 'arrow-left' : 'arrow-right' }}"></i></button>
+                        </div>
+                    </div>
+
+                {% elseif mode == 'layers' %}
+                    <div class="t3d-layers">
+                        {% for item in items|slice(0, 3) %}
+                            <a href="{{ item.url|default('#') }}" class="t3d-layers__card" data-depth="{{ [0.6, 0.25, 1][loop.index0] }}" aria-label="{{ item.title|default('item ' ~ loop.index)|e('html_attr') }}">
+                                <img src="{{ item.image }}" alt="{{ item.title|default('')|e('html_attr') }}" loading="eager">
+                            </a>
+                        {% endfor %}
+                        {% if component.chip1 %}
+                            <div class="t3d-layers__badge" data-depth="1.3">
+                                {{ component.chip1 }}
+                                {% if component.chip2 %}<small>{{ component.chip2 }}</small>{% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                {% else %}
+                    {% set hero_item = items|first %}
+                    <div class="t3d-float">
+                        <span class="t3d-float__halo" aria-hidden="true"></span>
+                        <span class="t3d-float__disc" data-depth="0.2" aria-hidden="true"></span>
+                        <span class="t3d-float__shadow" aria-hidden="true"></span>
+                        {% if hero_item %}
+                            <div class="t3d-float__layer" data-depth="0.8">
+                                <a href="{{ hero_item.url|default('#') }}" class="t3d-float__product" aria-label="{{ hero_item.title|default('product')|e('html_attr') }}">
+                                    <img src="{{ hero_item.image }}" alt="{{ hero_item.title|default('')|e('html_attr') }}" loading="eager">
+                                </a>
+                            </div>
+                        {% endif %}
+                        {% if component.chip1 %}<span class="t3d-float__chip t3d-float__chip--1" data-depth="1.4">{{ component.chip1 }}</span>{% endif %}
+                        {% if component.chip2 %}<span class="t3d-float__chip t3d-float__chip--2" data-depth="1.1">{{ component.chip2 }}</span>{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
