@@ -1,0 +1,133 @@
+/**
+ * FAKHAMA 3D — dark luxury palette (onyx + gold).
+ */
+:root {
+  --t3d-display-font: "Reem Kufi";
+  --t3d-display-tracking: .01em;
+
+  --t3d-bg: #0c0b09;
+  --t3d-surface: #16140f;
+  --t3d-surface-2: #201d16;
+  --t3d-ink: #f4ecdb;
+  --t3d-muted: #a99f8a;
+  --t3d-line: rgba(201, 164, 92, .16);
+  --t3d-line-strong: rgba(201, 164, 92, .45);
+
+  --t3d-accent: #c9a45c;
+  --t3d-accent-2: #f1dba3;
+  --t3d-accent-deep: #8a6a2f;
+  --t3d-accent-shadow: rgba(201, 164, 92, .45);
+  --t3d-on-accent: #14110a;
+
+  --t3d-glare: rgba(241, 219, 163, .22);
+  --t3d-shadow-rest: 0 10px 30px -18px rgba(0, 0, 0, .9);
+  --t3d-shadow-lift: 0 40px 70px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(201, 164, 92, .35);
+  --t3d-radius: 14px;
+  --t3d-radius-lg: 20px;
+  --t3d-btn-radius: 4px;
+  --t3d-tilt: 12;
+
+  --t3d-hero-bg: radial-gradient(120% 90% at 80% 10%, #2a2214 0%, #0c0b09 60%);
+  --t3d-hero-ink: #f8f0df;
+  --t3d-hero-muted: #b9ae95;
+  --t3d-orb-a: #8a6a2f;
+  --t3d-orb-b: #3b2d14;
+  --t3d-floor-line: rgba(201, 164, 92, .22);
+  --t3d-glass: rgba(22, 20, 15, .6);
+
+  /* collection tiles: gold-framed arch */
+  --t3d-tile-radius: 999px 999px 18px 18px;
+  --t3d-tile-bg: radial-gradient(120% 75% at 50% 0%, #3b2f17 0%, #1a170f 55%, #100e0a 100%);
+  --t3d-tile-ink: #d9b46a;
+  --t3d-tile-light: rgba(241, 219, 163, .18);
+  --t3d-tile-shade: rgba(0, 0, 0, .6);
+  --t3d-tile-frame: rgba(201, 164, 92, .4);
+  --t3d-tile-index: #c9a45c;
+  --t3d-tile-index-top: 11%;
+  --t3d-tile-label-radius: 12px;
+  --t3d-tile-shadow: 0 30px 50px -28px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(201, 164, 92, .25);
+  --t3d-tile-shadow-hover: 0 45px 70px -30px rgba(0, 0, 0, 1), inset 0 0 0 1px rgba(201, 164, 92, .55), 0 0 40px -10px rgba(201, 164, 92, .25);
+}
+
+/* ---------- dark storefront surfaces ---------- */
+.theme-depth {
+  #mainnav .inner,
+  .main-nav-container .inner {
+    background: rgba(12, 11, 9, .82) !important;
+    backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid var(--t3d-line);
+    color: var(--t3d-ink);
+  }
+
+  .main-menu > li > a,
+  .header-btn,
+  .navbar-brand h4 {
+    color: var(--t3d-ink);
+  }
+
+  .main-menu .sub-menu,
+  .main-menu li > ul {
+    background: var(--t3d-surface) !important;
+    border-color: var(--t3d-line) !important;
+  }
+
+  .menu-item {
+    color: var(--t3d-muted);
+
+    &:hover {
+      background: rgba(201, 164, 92, .08);
+      color: var(--t3d-accent);
+    }
+  }
+
+  .header-search input,
+  .s-search-input {
+    background: var(--t3d-surface-2) !important;
+    color: var(--t3d-ink) !important;
+  }
+
+  .store-footer,
+  &.footer-is-light .store-footer {
+    background: #070605;
+    color: var(--t3d-muted);
+    border-top: 1px solid var(--t3d-line);
+
+    .store-footer__inner {
+      background: var(--t3d-bg);
+      border-color: var(--t3d-line);
+    }
+
+    h3 {
+      color: var(--t3d-accent);
+    }
+  }
+
+  .copyright-text p {
+    color: var(--t3d-muted);
+  }
+
+  /* text utilities used by the Raed markup */
+  .text-gray-800, .text-gray-900, .text-dark { color: var(--t3d-ink) !important; }
+  .text-gray-500, .text-gray-600, .text-gray-700 { color: var(--t3d-muted) !important; }
+  .bg-white { background-color: var(--t3d-surface) !important; }
+  .bg-gray-50, .bg-gray-100 { background-color: var(--t3d-surface-2) !important; }
+  .border-gray-100, .border-gray-200, .border-gray-300 { border-color: var(--t3d-line) !important; }
+
+  .breadcrumbs, .s-breadcrumb-wrapper { color: var(--t3d-muted); }
+
+  input, select, textarea {
+    background-color: var(--t3d-surface-2);
+    color: var(--t3d-ink);
+    border-color: var(--t3d-line);
+  }
+
+  /* fine gold hairline under section titles */
+  .s-block__title h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-top: .6rem;
+    background: linear-gradient(90deg, var(--t3d-accent), transparent);
+  }
+}
